@@ -37,7 +37,7 @@ class GoogleAdsDriver implements AdPlatformDriverInterface
                 'developer-token' => config('services.google_ads.developer_token'),
                 'Content-Type' => 'application/json',
             ])
-            ->post("https://googleads.googleapis.com/v16/customers/{$customerId}/googleAds:searchStream", [
+            ->post("https://googleads.googleapis.com/v26/customers/{$customerId}/googleAds:searchStream", [
                 'query' => 'SELECT campaign.id, campaign.name, campaign.status, campaign_budget.amount_micros FROM campaign',
             ]);
 
@@ -90,7 +90,7 @@ class GoogleAdsDriver implements AdPlatformDriverInterface
                 'developer-token' => config('services.google_ads.developer_token'),
                 'Content-Type' => 'application/json',
             ])
-            ->post("https://googleads.googleapis.com/v16/customers/{$customerId}/googleAds:searchStream", [
+            ->post("https://googleads.googleapis.com/v26/customers/{$customerId}/googleAds:searchStream", [
                 'query' => $query,
             ]);
 
@@ -150,7 +150,7 @@ class GoogleAdsDriver implements AdPlatformDriverInterface
                 'developer-token' => config('services.google_ads.developer_token'),
                 'Content-Type' => 'application/json',
             ])
-            ->post("https://googleads.googleapis.com/v16/customers/{$customerId}/campaigns:mutate", [
+            ->post("https://googleads.googleapis.com/v26/customers/{$customerId}/campaigns:mutate", [
                 'operations' => [[
                     'update' => [
                         'resourceName' => $resourceName,
